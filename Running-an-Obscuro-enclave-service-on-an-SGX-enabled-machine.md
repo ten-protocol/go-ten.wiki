@@ -386,17 +386,18 @@ Before deploying, the template must be updated to specify the admin password und
     ]
 	}
 
-## Processors supporting SGX
+## Processors that support SGX
 
 The official list of servers supporting SGX can be found [here](https://ark.intel.com/content/www/us/en/ark/search/featurefilter.html?productType=873&2_SoftwareGuardExtensions=Yes%20with%20both%20Intel%C2%AE%20SPS%20and%20Intel%C2%AE%20ME).
 
-## VMs supporting SGX
-
-Azure, Alibaba Cloud and G-Core Labs provide SGX-enabled virtual machines.
-
-OVH, IBM and G-Core Labs provide SGX-compatible bare-metal machines.
+## Cloud providers that support SGX
 
 Intel provides its own list of cloud service providers for SGX [here](https://www.intel.sg/content/www/xa/en/architecture-and-technology/sgx-product-offerings.html).
+
+We found that:
+
+* Azure, Alibaba Cloud and G-Core Labs provide SGX-enabled virtual machines
+* OVH, IBM and G-Core Labs provide SGX-compatible bare-metal machines
 
 ### Azure
 
