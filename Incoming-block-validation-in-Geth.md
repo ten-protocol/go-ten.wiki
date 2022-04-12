@@ -1,4 +1,40 @@
-This document explains how incoming blocks are validated in Geth, prior to calling `BlockChain.InsertChain()`, based on the [`release/1.10`](https://github.com/ethereum/go-ethereum/tree/release/1.10) code.
+This document explains how incoming blocks are validated prior to calling `BlockChain.InsertChain()` in the Geth [`release/1.10`](https://github.com/ethereum/go-ethereum/tree/release/1.10) code.
+
+## Overview
+
+The checks on incoming blocks can be divided into four categories:
+
+**1. Denial-of-service protection:**
+
+* Message size ≤ 10 * 1024 * 1024
+* Extra data ≤ 1024*100 bytes
+* Number of blocks enqueued by sending peer < 64
+
+**2. Readiness:**
+
+* Has already stored block's parent
+* Has already synced up to the checkpoint
+* Isn't in snap-sync mode
+
+**3. Relevance:**
+
+* Block number ≥ chain height - 7
+* Block number ≤ chain height + 32
+
+**4. Correctness:**
+
+* Block decodes validly using RLP
+* Block number ≤ 2^64
+* Difficulty ≤ 2^80
+* Base fee ≤ 2^256
+* Total difficulty ≤ 2^100
+* Block uncle hash is computed correctly
+* Block hash is computed correctly
+* Header is valid (checks differ between Beacon, Clique and Ethash)
+
+**N.B.** There are additional checks around whether the node has started/completed the shift from PoW to PoS. These are not included here.
+
+## Checks per stack frame
 
 **Step 1:** Blocks received via P2P are enqueued with `BlockFetcher`:
 
@@ -29,7 +65,7 @@ This document explains how incoming blocks are validated in Geth, prior to calli
     > block_fetcher.go/BlockFetcher.loop()
         * --No checks--
     > block_fetcher.go/BlockFetcher.enqueue()
-        * Blocks enqueued by sending peer < 64
+        * Number of blocks enqueued by sending peer < 64
         * Block number ≥ chain height - 7
         * Block number ≤ chain height + 32
 
@@ -47,5 +83,3 @@ This document explains how incoming blocks are validated in Geth, prior to calli
         * Isn't in snap-sync mode
     > blockchain.go/BlockChain.InsertChain()
         * --Not documented here--
-
-**N.B.** There are additional checks around whether the node has started/completed the shift from PoW to PoS. These are not included above.
