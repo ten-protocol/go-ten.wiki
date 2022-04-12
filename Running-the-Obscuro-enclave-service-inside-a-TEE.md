@@ -4,7 +4,7 @@ This page provides information on running the enclave service outside of simulat
 
 ## Creating an SGX VM in Azure
 
-You can create an SGX VM in Azure using the ARM template below.
+You can create an SGX VM in Azure using the ARM template below. You can create a custom deployment based on a template [here](https://portal.azure.com/#create/Microsoft.Template).
 
 You can then connect to the machine via SSH using the `obscuro_dev` user (e.g. `ssh obscuro_dev@XX.XX.XXX.XXX`).
 
