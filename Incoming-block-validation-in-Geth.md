@@ -1,4 +1,4 @@
-This document explains how incoming blocks are validated in Geth, based on the [`release/1.10`](https://github.com/ethereum/go-ethereum/tree/release/1.10) code.
+This document explains how incoming blocks are validated in Geth, prior to calling `BlockChain.InsertChain()`, based on the [`release/1.10`](https://github.com/ethereum/go-ethereum/tree/release/1.10) code.
 
 **Step 1:** Blocks received via P2P are enqueued with `BlockFetcher`:
 
