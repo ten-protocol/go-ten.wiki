@@ -35,7 +35,7 @@ This is an ARM template for an SGX-enabled Azure VM. This template was created b
 * `osProfile.requireGuestProvisionSignal` was removed
 * An `osProfile.adminPassword` entry was added, with a dummy value
 
-Before deploying, the template must be updated to specify the admin password under `osProfile.adminPassword`.
+Before deploying, the template must be updated to specify the admin password under `osProfile.adminPassword`, and the email address under `notificationSettings.emailRecipient`.
 	
 	{
     "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
@@ -259,7 +259,7 @@ Before deploying, the template must be updated to specify the admin password und
                 "notificationSettings": {
                     "status": "Enabled",
                     "timeInMinutes": 30,
-                    "emailRecipient": "joel@obscu.ro",
+                    "emailRecipient": "replace@me",
                     "notificationLocale": "en"
                 },
                 "targetResourceId": "[resourceId('Microsoft.Compute/virtualMachines', parameters('virtualMachines_enclave_service_sgx_name'))]"
