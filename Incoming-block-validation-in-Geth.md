@@ -118,7 +118,7 @@ The checks on incoming blocks can be divided into four categories:
 * Block number ≥ chain height - 7
 * Block number ≤ chain height + 32
 
-	* Both replicated using the following if we reuse Geth's public `Header` and `Block` types (we'd have to provide our own version of `BlockFetcher.chainHeight()`):
+	* Both replicated using the following if we reuse Geth's public `BlockChain` type:
 
 			var (
 				hash   common.Hash
@@ -130,7 +130,7 @@ The checks on incoming blocks can be divided into four categories:
 				hash, number = block.Hash(), block.NumberU64()
 			}
 			
-			if dist := int64(number) - int64(chainHeight()); dist < -maxUncleDist || dist > maxQueueDist {}
+			if dist := int64(number) - int64(blockChain.CurrentBlock().NumberU64()); dist < -maxUncleDist || dist > maxQueueDist {}
 
 **Step 3:**
 
@@ -140,16 +140,16 @@ The checks on incoming blocks can be divided into four categories:
 
 * Has already stored block's parent
 
-	* Would require us to provide our own version of `BlockFetcher.getBlock()`
+	* Replicated using `blockChain.GetBlockByHash(block.ParentHash())` if we reuse Geth's public `BlockChain` type
 
 * Header is valid (checks differ between Beacon, Clique and Ethash)
 
-	* Replicated using `blockChain.Engine().VerifyHeader(blockChain, header, true)` if we reuse Geth's public `BlockChain` and `Header` types
+	* Replicated using `blockChain.Engine().VerifyHeader(blockChain, header, true)` if we reuse Geth's public `BlockChain` type
 
 * Has already synced up to the checkpoint
 * Isn't in snap-sync mode
 
-	* Both replicated using the following if we reuse Geth's public `BlockChain` class:
+	* Both replicated using the following if we reuse Geth's public `BlockChain` type:
 	
 			if blockChain.CurrentBlock().NumberU64() < blockChain.checkpointNumber {}
 			if atomic.LoadUint32(&blockChain.snapSync) == 1 {}
