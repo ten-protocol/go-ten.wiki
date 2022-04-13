@@ -118,7 +118,7 @@ The checks on incoming blocks can be divided into four categories:
 * Block number ≥ chain height - 7
 * Block number ≤ chain height + 32
 
-	* Both replicated using the following if we reuse Geth's public `Header` and `Block` types (we'd have to provide our own version of `BlockFetcher.chainHeight()` function):
+	* Both replicated using the following if we reuse Geth's public `Header` and `Block` types (we'd have to provide our own version of `BlockFetcher.chainHeight()`):
 
 			var (
 				hash   common.Hash
