@@ -41,7 +41,7 @@ The checks on incoming blocks can be divided into four categories:
     handler.go/Handle()
         * --No checks--
     > handler.go/handleMessage()
-        * Message size ≤ 10*1024*1024
+        * Message size ≤ 10 * 1024 * 1024
     > handlers.go/handleNewBlock()
         * Block decodes validly using RLP
         * Block number ≤ 2^64
@@ -83,3 +83,73 @@ The checks on incoming blocks can be divided into four categories:
         * Isn't in snap-sync mode
     > blockchain.go/BlockChain.InsertChain()
         * --Not documented here--
+
+## Replicating these checks
+
+**Step 1:**
+
+* Message size ≤ 10 * 1024 * 1024
+
+	* Replicated using `if msg.Size > maxMessageSize {}` if we reuse Geth's public `Msg` type. Trivial to re-implement otherwise
+
+* Block decodes validly using RLP
+* Block number ≤ 2^64
+* Difficulty ≤ 2^80
+* Extra data ≤ 1024*100 bytes
+* Base fee ≤ 2^256
+* Total difficulty ≤ 2^100
+* Block uncle hash is computed correctly
+* Block hash is computed correctly
+
+	* All replicated using the following if we reuse Geth's public `Msg` and `Block` types:
+	
+			blockPacket := new(NewBlockPacket)
+			if err := msg.Decode(blockPacket); err != nil {}
+			if err := blockPacket.sanityCheck(); err != nil {}
+			if hash := types.CalcUncleHash(blockPacket.Block.Uncles()); hash != blockPacket.Block.UncleHash() {}
+			if hash := types.DeriveSha(blockPacket.Block.Transactions(), trie.NewStackTrie(nil)); hash != blockPacket.Block.TxHash() {}
+
+**Step 2:**
+
+* Number of blocks enqueued by sending peer < 64
+
+	* Coupled to the implementation of `BlockFetcher`'s internal queues. Trivial to re-implement by maintaining a queue per peer and checking its length
+
+* Block number ≥ chain height - 7
+* Block number ≤ chain height + 32
+
+	* Both replicated using the following if we reuse Geth's public `Header` and `Block` types (we'd have to provide our own version of `BlockFetcher.chainHeight()` function):
+
+			var (
+				hash   common.Hash
+				number uint64
+			)
+			if header != nil {
+				hash, number = header.Hash(), header.Number.Uint64()
+			} else {
+				hash, number = block.Hash(), block.NumberU64()
+			}
+			
+			if dist := int64(number) - int64(chainHeight()); dist < -maxUncleDist || dist > maxQueueDist {}
+
+**Step 3:**
+
+* Block number ≥ chain height - 7
+
+	* This is a duplicate check (see above) and can be ignored
+
+* Has already stored block's parent
+
+	* Would require us to provide our own version of `BlockFetcher.getBlock()`
+
+* Header is valid (checks differ between Beacon, Clique and Ethash)
+
+	* Replicated using `blockChain.Engine().VerifyHeader(blockChain, header, true)` if we reuse Geth's public `BlockChain` and `Header` types
+
+* Has already synced up to the checkpoint
+* Isn't in snap-sync mode
+
+	* Both replicated using the following if we reuse Geth's public `BlockChain` class:
+	
+			if blockChain.CurrentBlock().NumberU64() < blockChain.checkpointNumber {}
+			if atomic.LoadUint32(&blockChain.snapSync) == 1 {}
