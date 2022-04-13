@@ -84,7 +84,7 @@ The checks on incoming blocks can be divided into four categories:
     > blockchain.go/BlockChain.InsertChain()
         * --Not documented here--
 
-## Replicating these checks
+## Replicating the checks
 
 **Step 1:**
 
