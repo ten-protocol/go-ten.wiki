@@ -35,7 +35,7 @@ This is an ARM template for an SGX-enabled Azure VM. This template was created b
 * `osProfile.requireGuestProvisionSignal` was removed
 * An `osProfile.adminPassword` entry was added, with a dummy value
 
-Before deploying, the template must be updated to specify the admin password under `osProfile.adminPassword`, and the email address under `notificationSettings.emailRecipient`.
+Before deploying, the template must be updated to specify the admin password under `osProfile.adminPassword`, and the email address under `notificationSettings.emailRecipient`. The password must meet the requirements set out [here](https://docs.microsoft.com/en-us/azure/virtual-machines/windows/faq#what-are-the-password-requirements-when-creating-a-vm-).
 	
 	{
     "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
