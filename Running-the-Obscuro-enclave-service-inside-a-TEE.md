@@ -6,7 +6,7 @@ This page provides information on running the enclave service outside of simulat
 
 You can create an SGX VM in Azure using the ARM template below. You can create a custom deployment based on a template [here](https://portal.azure.com/#create/Microsoft.Template).
 
-You can then connect to the machine via SSH using the `obscuro_dev` user (e.g. `ssh obscuro_dev@XX.XX.XXX.XXX`).
+You can then connect to the machine via SSH using the `obscuro` user (e.g. `ssh obscuro@XX.XX.XXX.XXX`).
 
 Once connected, run the setup script below to set up and start the enclave service.
 
@@ -211,7 +211,7 @@ Before deploying, the template must be updated to specify the admin password und
                 },
                 "osProfile": {
                     "computerName": "[parameters('virtualMachines_enclave_service_sgx_name')]",
-                    "adminUsername": "obscuro_dev",
+                    "adminUsername": "obscuro",
                     "adminPassword": "",
                     "linuxConfiguration": {
                         "disablePasswordAuthentication": false,
