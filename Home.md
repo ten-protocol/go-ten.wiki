@@ -1,1 +1,1 @@
-Welcome to the obscuro-playground wiki!
+Welcome to the Obscuro protocol wiki!
